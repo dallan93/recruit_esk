@@ -1,18 +1,15 @@
 from pydantic import BaseModel
-from datetime import date
 
-class UserCreate(BaseModel):
+class UnitCategoryBase(BaseModel):
+    id: str
     name: str
-    role: str
-    start_date: date
 
 
-class UserResponse(BaseModel):
+class UnitBase(BaseModel):
     id: int
     name: str
-    role: str
-    start_date: date
+    category_id: str | None = None
 
 
     class Config:
-        orm_mode = True
+        from_attributes = True

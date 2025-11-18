@@ -1,10 +1,22 @@
-from sqlalchemy import Column, Integer, String, Date
+from sqlalchemy import Column, Integer, String, ForeignKey
+from sqlalchemy.orm import relationship
 from .database import Base
 
 
-class User(Base):
-    __tablename__ = "users"
-    id = Column(Integer, primary_key=True, index=True)
+class UnitCategory(Base):
+    __tablename__ = "unit_categories"
+    id = Column(String, primary_key=True, index=True)
     name = Column(String, nullable=False)
-    role = Column(String, nullable=False)
-    start_date = Column(Date)
+
+    units = relationship("Unit", back_populates="category")
+
+
+class Unit(Base):
+    __tablename__ = "units"
+
+    id = Column(String, primary_key=True, index=True)
+    name = Column(String, nullable=False)
+
+    category_id = Column(String, ForeignKey("unit_categories.id"))
+    category = relationship("UnitCategory", back_populates="units")
+
